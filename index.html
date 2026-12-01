@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preekshit — ECE Undergrad &amp; Systems Builder</title>
+  <meta
+    name="description"
+    content="Portfolio of Preekshit — Electronics &amp; Communication Engineering student building across Python, JavaScript, embedded systems, and modern web software."
+  />
+  <meta
+    name="keywords"
+    content="Preekshit, ECE, Electronics and Communication Engineering, Python, JavaScript, Embedded Systems, Portfolio, Full-Stack Developer"
+  />
+  <meta name="author" content="Preekshit" />
+  <meta name="theme-color" content="#F6F2E9" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:title" content="Preekshit — ECE Undergrad &amp; Systems Builder" />
+  <meta
+    property="og:description"
+    content="Electronics &amp; Communication Engineering student building across Python, JavaScript, and embedded systems. Bridging hardware logic with modern software."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Preekshit Portfolio" />
+  <!-- Optional Social Preview Image: drop og-preview.png into assets/profile/ and uncomment below
+  <meta property="og:image" content="assets/profile/og-preview.png" />
+  <meta name="twitter:image" content="assets/profile/og-preview.png" />
+  -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Preekshit — ECE Undergrad &amp; Systems Builder" />
+  <meta
+    name="twitter:description"
+    content="Electronics &amp; Communication Engineering student building across Python, JavaScript, and embedded systems."
+  />
+
+  <!-- Custom Inline SVG P. Favicon (or swap for assets/branding/favicon.png) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' fill='%23111111'/%3E%3Crect x='0' y='0' width='56' height='56' fill='%23F6F2E9' stroke='%23111111' stroke-width='4'/%3E%3Ctext x='12' y='40' font-family='sans-serif' font-weight='800' font-size='32' fill='%23111111'%3EP%3C/text%3E%3Ccircle cx='43' cy='37' r='4.5' fill='%23F26419'/%3E%3C/svg%3E"
+  />
+
+  <!-- Typography: Colasta (with Syne & Plus Jakarta Sans fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fixed Archival Paper Grain Overlay (opacity: 0.038) -->
+  <div class="paper-grain-overlay" aria-hidden="true">
+    <svg class="paper-grain-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <filter id="archival-paper-grain">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.82"
+          numOctaves="3"
+          stitchTiles="stitch"
+        />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#archival-paper-grain)" />
+    </svg>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header bg-creme/95 backdrop-blur-md">
+    <div class="max-w-6xl nav-inner">
+      <a href="#home" class="brand-wordmark" aria-label="Preekshit Home">
+        <span class="brand-badge shadow-brutal-sm">P.</span>
+        <span class="brand-title">Preekshit</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About Me</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="btn btn-primary btn-nav shadow-brutal-sm">Let's Connect</a>
+      </nav>
+
+      <button
+        id="mobile-menu-btn"
+        class="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+
+    <!-- Responsive Mobile Navigation Drawer -->
+    <nav id="mobile-menu" class="mobile-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="max-w-6xl mobile-drawer-inner">
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#about" class="mobile-nav-link">About Me</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#certifications" class="mobile-nav-link">Certifications</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#contact" class="btn btn-primary mobile-cta-link shadow-brutal-sm">Let's Connect</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="max-w-6xl section-container hero-container">
+        <!-- Status Pill & Replay Intro Trigger -->
+        <div class="hero-meta-bar">
+          <div class="status-pill">
+            <span class="status-indicator" aria-hidden="true"></span>
+            <span>ECE Undergrad • Hardware &amp; Software Systems</span>
+          </div>
+
+          <button
+            id="replay-intro-btn"
+            class="replay-btn"
+            type="button"
+            title="Replay introduction animation"
+            aria-label="Replay introduction animation"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Replay</span>
+          </button>
+        </div>
+
+        <!-- Screen-Reader Accessible H1 -->
+        <h1 class="sr-only">Hello! I am Preekshit</h1>
+
+        <!-- Synchronized 15-Language Roll-On & Identity Reveal -->
+        <div class="hero-headline-group" aria-hidden="true">
+          <div id="hello-stage" class="hello-stage">
+            <div id="hello-viewport" class="hello-viewport">
+              <div id="hello-track" class="hello-track">
+                <span class="hello-item">नमस्ते!</span>
+                <span class="hello-item">Hola!</span>
+                <span class="hello-item">Bonjour!</span>
+                <span class="hello-item">Ciao!</span>
+                <span class="hello-item">こんにちは!</span>
+                <span class="hello-item">안녕하세요!</span>
+                <span class="hello-item">Hallo!</span>
+                <span class="hello-item">Olá!</span>
+                <span class="hello-item">Привет!</span>
+                <span class="hello-item">مرحبا!</span>
+                <span class="hello-item">你好!</span>
+                <span class="hello-item">Γειά σου!</span>
+                <span class="hello-item">Merhaba!</span>
+                <span class="hello-item">Sawubona!</span>
+                <span class="hello-item hello-item-final">Hello!</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="identity-reveal" class="identity-reveal">
+            <span class="identity-prefix">I am</span>
+            <span class="identity-name-wrap">
+              <span class="identity-name">Preekshit</span>
+              <!-- Hand-sketched 3-loop warm orange SVG ellipse -->
+              <svg
+                id="preekshit-sketch-svg"
+                class="sketch-svg"
+                viewBox="0 0 380 128"
+                preserveAspectRatio="none"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <filter id="pencil-paper-grain" x="-10%" y="-10%" width="120%" height="120%">
+                    <feTurbulence
+                      type="fractalNoise"
+                      baseFrequency="0.045"
+                      numOctaves="3"
+                      seed="7"
+                      result="grain"
+                    />
+                    <feDisplacementMap
+                      in="SourceGraphic"
+                      in2="grain"
+                      scale="2.1"
+                      xChannelSelector="R"
+                      yChannelSelector="G"
+                    />
+                  </filter>
+                </defs>
+                <path
+                  id="sketch-ellipse-path"
+                  d="M 46 38 C 122 10, 294 8, 350 44 C 386 68, 356 108, 250 116 C 142 124, 24 114, 14 76 C 6 44, 68 18, 198 15 C 316 12, 372 46, 360 79 C 346 114, 212 124, 102 114 C 22 107, 10 74, 34 42 C 62 12, 224 10, 326 32 C 378 44, 372 90, 286 108 C 194 126, 46 118, 22 86"
+                  stroke="#F26419"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  filter="url(#pencil-paper-grain)"
+                />
+                <circle
+                  id="sketch-nib-dot"
+                  cx="46"
+                  cy="38"
+                  r="4.5"
+                  fill="#F26419"
+                />
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Bio & CTAs -->
+        <p class="hero-bio">
+          Electronics &amp; Communication Engineering student building across Python, JavaScript, and
+          embedded systems. Passionate about bridging hardware logic with modern software.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#projects" class="btn btn-primary shadow-brutal">Explore Projects</a>
+          <a href="#about" class="btn btn-secondary shadow-brutal">About Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="editorial-section">
+      <div class="max-w-6xl section-container">
+        <div class="section-header">
+          <span class="section-eyebrow">Background</span>
+          <h2 class="section-title">About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative-wrap">
+            <p class="about-narrative">
+              As an Electronics and Communication Engineering student, my journey has been shaped by
+              bridging low-level hardware logic with modern software. What started with circuits,
+              digital design, and C++ quickly grew into building across Python, Java, and
+              JavaScript. Today, I focus on full-stack development, automation, and clean UI
+              design—approaching every problem from first principles to build fast, practical
+              systems.
+            </p>
+          </div>
+
+          <aside class="editorial-card shadow-brutal matrix-card" aria-label="Core Focus Matrix">
+            <div class="matrix-header">
+              <span class="matrix-title">Core Focus Matrix</span>
+              <span class="matrix-tag">ECE × SWE</span>
+            </div>
+            <dl class="matrix-list">
+              <div class="matrix-row">
+                <dt class="matrix-label">Discipline</dt>
+                <dd class="matrix-value">Electronics &amp; Communication Engineering</dd>
+              </div>
+              <div class="matrix-row">
+                <dt class="matrix-label">Primary Stack</dt>
+                <dd class="matrix-value">Python • JavaScript • More Coming Soon</dd>
+              </div>
+              <div class="matrix-row">
+                <dt class="matrix-label">Hardware Platforms</dt>
+                <dd class="matrix-value"> Coming Soon</dd>
+              </div>
+              <div class="matrix-row">
+                <dt class="matrix-label">Current Focus</dt>
+                <dd class="matrix-value">
+                  Bridging the gap between hardware and software with GenAI, Artificial
+                  Intelligence, and IoT. More Coming Soon
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="editorial-section">
+      <div class="max-w-6xl section-container">
+        <div class="section-header">
+          <span class="section-eyebrow">Selected Work</span>
+          <h2 class="section-title">Featured Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+          <article class="editorial-card shadow-brutal project-card">
+            <div class="project-card-top">
+              <span class="project-index">#1</span>
+              <span class="project-status-pill">In Lab</span>
+            </div>
+            <!-- Optional Thumbnail: add project-1.png to assets/projects/ and uncomment
+            <div class="project-preview-wrap">
+              <img src="assets/projects/project-1.png" alt="Project 1 preview" class="project-preview-img" />
+            </div>
+            -->
+            <div class="project-body">
+              <h3 class="project-title">Coming Soon</h3>
+              <p class="project-desc">
+                <!---Hardware-software systems engineering build currently in prototyping and
+                documentation.-->
+              </p>
+            </div>
+            <div class="project-footer">
+              <span class="project-slot-note">Hardware</span>
+            </div>
+          </article>
+
+          <article class="editorial-card shadow-brutal project-card">
+            <div class="project-card-top">
+              <span class="project-index">#2</span>
+              <span class="project-status-pill">In Lab</span>
+            </div>
+            <!-- Optional Thumbnail: add project-2.png to assets/projects/ and uncomment
+            <div class="project-preview-wrap">
+              <img src="assets/projects/project-2.png" alt="Project 2 preview" class="project-preview-img" />
+            </div>
+            -->
+            <div class="project-body">
+              <h3 class="project-title">Coming Soon</h3>
+              <p class="project-desc">
+                <!--Full-stack automation &amp; intelligent interface build preparing for release.-->
+              </p>
+            </div>
+            <div class="project-footer">
+              <span class="project-slot-note">Software</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications & Badges Section -->
+    <section id="certifications" class="editorial-section">
+      <div class="max-w-6xl section-container">
+        <div class="section-header">
+          <span class="section-eyebrow">Credentials</span>
+          <h2 class="section-title">Certifications &amp; Badges</h2>
+        </div>
+
+        <!-- Hairline-Bordered Certifications Stack -->
+        <div class="cert-stack" role="list">
+          <div class="cert-row" role="listitem">
+            <div class="cert-main">
+              <span class="cert-index">01</span>
+              <h3 class="cert-title">
+                Python for Beginners
+              </h3>
+            </div>
+            <div class="cert-actions">
+              <span class="cert-verified">
+                <span class="verified-dot" aria-hidden="true"></span>
+                Verified
+              </span>
+              <span class="cert-year">2026</span>
+              <button
+                type="button"
+                class="btn btn-primary btn-view shadow-brutal-sm view-cert-btn"
+                data-cert-id="arm-cortex-m"
+              >
+                View
+              </button>
+            </div>
+          </div>
+
+          <div class="cert-row" role="listitem">
+            <div class="cert-main">
+              <span class="cert-index">02</span>
+              <h3 class="cert-title">Java Programming Fundamentals</h3>
+            </div>
+            <div class="cert-actions">
+              <span class="cert-verified">
+                <span class="verified-dot" aria-hidden="true"></span>
+                Verified
+              </span>
+              <span class="cert-year">2026</span>
+              <button
+                type="button"
+                class="btn btn-primary btn-view shadow-brutal-sm view-cert-btn"
+                data-cert-id="cs50-python"
+              >
+                View
+              </button>
+            </div>
+          </div>
+
+          <div class="cert-row" role="listitem">
+            <div class="cert-main">
+              <span class="cert-index">03</span>
+              <h3 class="cert-title">Internal Smart India Hackathon (SIH) 2026</h3>
+            </div>
+            <div class="cert-actions">
+              <span class="cert-verified">
+                <span class="verified-dot" aria-hidden="true"></span>
+                Verified
+              </span>
+              <span class="cert-year">2026</span>
+              <button
+                type="button"
+                class="btn btn-primary btn-view shadow-brutal-sm view-cert-btn"
+                data-cert-id="fullstack-js"
+              >
+                View
+              </button>
+            </div>
+          </div>
+
+          <div class="cert-row" role="listitem">
+            <div class="cert-main">
+              <span class="cert-index">04</span>
+              <h3 class="cert-title">Graviton Hackathon 2026</h3>
+            </div>
+            <div class="cert-actions">
+              <span class="cert-verified">
+                <span class="verified-dot" aria-hidden="true"></span>
+                Verified
+              </span>
+              <span class="cert-year">2026</span>
+              <button
+                type="button"
+                class="btn btn-primary btn-view shadow-brutal-sm view-cert-btn"
+                data-cert-id="verilog-hdl"
+              >
+                View
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badges & Skill Milestones -->
+        <div class="badges-subblock">
+          <h3 class="subsection-heading">Badges &amp; Skill Milestones</h3>
+          <div class="badges-grid">
+            <!--<a
+              href="https://www.credly.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="editorial-card shadow-brutal-sm badge-card"
+            >
+              <div class="badge-card-top">
+                <span class="badge-provider">Credly</span>
+                <span class="external-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h4 class="badge-card-title">Credly Verified Badges</h4>
+              <p class="badge-card-note">View verified technical credentials and digital badges.</p>
+            </a>-->
+
+            <a
+              href="https://www.skills.google/profile/badges?credential_type=skill_badge"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="editorial-card shadow-brutal-sm badge-card"
+            >
+              <div class="badge-card-top">
+                <span class="badge-provider">Google Cloud</span>
+                <span class="external-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h4 class="badge-card-title">Google Cloud &amp; Gen AI Badges</h4>
+              <p class="badge-card-note">
+                Explore cloud architecture and generative AI skill labs.
+              </p>
+            </a>
+
+            <!--<a
+              href="https://www.hackerrank.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="editorial-card shadow-brutal-sm badge-card"
+            >
+              <div class="badge-card-top">
+                <span class="badge-provider">Coding Labs</span>
+                <span class="external-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h4 class="badge-card-title">Problem Solving &amp; Language Badges</h4>
+              <p class="badge-card-note">
+                Data structures, algorithms, and language proficiency milestones.
+              </p>
+            </a> --->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Tooling Section -->
+    <section id="skills" class="editorial-section">
+      <div class="max-w-6xl section-container">
+        <div class="section-header">
+          <span class="section-eyebrow">04 // Capabilities</span>
+          <h2 class="section-title">Skills &amp; Tooling</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="editorial-card shadow-brutal-sm skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">01</span>
+              <h3 class="skill-card-title">Embedded &amp; Hardware</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag skill-tag-muted">Coming Soon</li>
+            </ul>
+          </article>
+
+          <article class="editorial-card shadow-brutal-sm skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">02</span>
+              <h3 class="skill-card-title">Programming Languages</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag">Python</li>
+              <li class="skill-tag">C++</li>
+              <li class="skill-tag">Java</li>
+              <li class="skill-tag">JS</li>
+              <li class="skill-tag skill-tag-muted">Coming Soon</li>
+            </ul>
+          </article>
+
+          <article class="editorial-card shadow-brutal-sm skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">03</span>
+              <h3 class="skill-card-title">Frameworks &amp; Lab Tools</h3>
+            </div>
+            <ul class="skill-tags">
+              <li class="skill-tag">HTML CSS</li>
+              <li class="skill-tag">Git and GitHub</li>
+              <li class="skill-tag">Gen AI</li>
+              <li class="skill-tag skill-tag-muted">Coming Soon</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Let's Connect Section -->
+    <section id="contact" class="editorial-section">
+      <div class="max-w-6xl section-container">
+        <div class="section-header">
+          <span class="section-eyebrow">Contact</span>
+          <h2 class="section-title">Let's Connect</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p class="contact-lead">
+              Open to collaborating on embedded engineering, full-stack software, and practical AI
+              tools. Reach out directly or drop a message using the form.
+            </p>
+
+            <div class="contact-direct-card shadow-brutal-sm">
+              <span class="contact-meta-label">Direct Email</span>
+              <a href="mailto:singhpreekshit@gmail.com" class="contact-email-link">
+                singhpreekshit@gmail.com
+              </a>
+            </div>
+
+            <div class="social-links-row">
+              <a
+                href="https://github.com/Chan-del8048"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary shadow-brutal-sm social-link-btn"
+              >
+                <span>GitHub</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/preekshit-singh-chandel-690828378/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary shadow-brutal-sm social-link-btn"
+              >
+                <span>LinkedIn</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <form
+            id="contact-form"
+            class="editorial-card shadow-brutal contact-form"
+            data-web3forms-key=""
+            novalidate
+          >
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="contact-name" class="form-label">Your Name</label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  class="form-input"
+                  placeholder="Sender"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email" class="form-label">Email Address</label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  class="form-input"
+                  placeholder="sender@example.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-subject" class="form-label">Subject</label>
+              <input
+                id="contact-subject"
+                name="subject"
+                type="text"
+                class="form-input"
+                placeholder="Project collaboration or inquiry"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                class="form-input form-textarea"
+                placeholder="Tell me about what you're building..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button
+                id="contact-submit-btn"
+                type="submit"
+                class="btn btn-primary shadow-brutal-sm"
+              >
+                Send Message
+              </button>
+            </div>
+
+            <div
+              id="form-status"
+              class="form-status"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Hairline Footer -->
+  <footer class="site-footer">
+    <div class="max-w-6xl footer-inner">
+      <p class="footer-copy">
+        &copy; <span id="footer-year">2026</span> Preekshit.
+      </p>
+      <p class="footer-tagline">
+        Built with HTML, CSS, JavaScript — and of course, AI.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Certificate Lightbox Modal -->
+  <div
+    id="certificate-modal"
+    class="cert-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-cert-title"
+    hidden
+  >
+    <div id="modal-backdrop" class="cert-modal-backdrop"></div>
+    <div class="cert-modal-panel shadow-brutal">
+      <div class="cert-modal-header">
+        <div class="cert-modal-meta">
+          <span class="cert-modal-badge">Verified Credential</span>
+          <h3 id="modal-cert-title" class="cert-modal-title">Certificate</h3>
+        </div>
+        <button
+          id="modal-close-btn"
+          type="button"
+          class="modal-close-btn shadow-brutal-sm"
+          aria-label="Close certificate preview"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="cert-modal-body">
+        <img
+          id="modal-cert-img"
+          class="cert-modal-img"
+          src=""
+          alt="Certificate preview"
+        />
+
+        <!-- Automatic High-Resolution Vector Certificate Fallback -->
+        <div id="modal-cert-fallback" class="cert-vector-fallback" hidden>
+          <svg
+            id="modal-cert-svg"
+            class="cert-vector-svg"
+            viewBox="0 0 960 620"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="High-resolution vector certificate preview"
+          >
+            <rect width="960" height="620" fill="#F6F2E9" />
+            <rect
+              x="22"
+              y="22"
+              width="916"
+              height="576"
+              fill="none"
+              stroke="#111111"
+              stroke-width="3"
+            />
+            <rect
+              x="36"
+              y="36"
+              width="888"
+              height="548"
+              fill="none"
+              stroke="#111111"
+              stroke-width="1"
+              stroke-opacity="0.35"
+            />
+
+            <!-- Corner geometric accents -->
+            <rect x="22" y="22" width="18" height="18" fill="#F26419" />
+            <rect x="920" y="22" width="18" height="18" fill="#F26419" />
+            <rect x="22" y="580" width="18" height="18" fill="#F26419" />
+            <rect x="920" y="580" width="18" height="18" fill="#F26419" />
+
+            <!-- Header -->
+            <text
+              x="480"
+              y="98"
+              text-anchor="middle"
+              font-family="'Plus Jakarta Sans', sans-serif"
+              font-size="14"
+              font-weight="700"
+              letter-spacing="4"
+              fill="#F26419"
+            >
+              CERTIFICATE OF COMPLETION
+            </text>
+
+            <text
+              id="svg-cert-issuer"
+              x="480"
+              y="132"
+              text-anchor="middle"
+              font-family="'Plus Jakarta Sans', sans-serif"
+              font-size="16"
+              font-weight="600"
+              fill="#111111"
+              fill-opacity="0.72"
+            >
+              TECHNICAL ENGINEERING CREDENTIAL
+            </text>
+
+            <line
+              x1="280"
+              y1="158"
+              x2="680"
+              y2="158"
+              stroke="#111111"
+              stroke-width="1"
+              stroke-opacity="0.25"
+            />
+
+            <text
+              x="480"
+              y="214"
+              text-anchor="middle"
+              font-family="'Plus Jakarta Sans', sans-serif"
+              font-size="16"
+              fill="#111111"
+              fill-opacity="0.7"
+            >
+              This credential is proudly awarded to
+            </text>
+
+            <text
+              x="480"
+              y="276"
+              text-anchor="middle"
+              font-family="'Syne', sans-serif"
+              font-size="48"
+              font-weight="800"
+              fill="#111111"
+            >
+              Preekshit
+            </text>
+
+            <text
+              x="480"
+              y="324"
+              text-anchor="middle"
+              font-family="'Plus Jakarta Sans', sans-serif"
+              font-size="16"
+              fill="#111111"
+              fill-opacity="0.7"
+            >
+              for successfully completing all coursework and assessments in
+            </text>
+
+            <text
+              id="svg-cert-title-line1"
+              x="480"
+              y="382"
+              text-anchor="middle"
+              font-family="'Syne', sans-serif"
+              font-size="25"
+              font-weight="700"
+              fill="#111111"
+            >
+              Certificate Title
+            </text>
+            <text
+              id="svg-cert-title-line2"
+              x="480"
+              y="418"
+              text-anchor="middle"
+              font-family="'Syne', sans-serif"
+              font-size="25"
+              font-weight="700"
+              fill="#111111"
+            ></text>
+
+            <!-- Footer Metadata & Seal -->
+            <line
+              x1="96"
+              y1="498"
+              x2="296"
+              y2="498"
+              stroke="#111111"
+              stroke-width="1.5"
+            />
+            <text
+              id="svg-cert-year"
+              x="196"
+              y="484"
+              text-anchor="middle"
+              font-family="'Plus Jakarta Sans', sans-serif"
+              font-size="18"
+              font-weight="700"
+              fill="#111111"
+            >
+              2025
+            </text>
+            <text
+              x="196"
+              y="524"
+              text-anchor="middle"
+              font-family="'Plus Jakarta Sans', sans-serif"
+              font-size="12"
+              letter-spacing="1.5"
+              fill="#111111"
+              fill-opacity="0.65"
+            >
+              ISSUED YEAR
+            </text>
+
+            <!-- Center Verified Stamp -->
+            <g transform="translate(480, 502)">
+              <circle cx="0" cy="0" r="44" fill="#ECE6D8" stroke="#111111" stroke-width="2" />
+              <circle cx="0" cy="0" r="35" fill="none" stroke="#F26419" stroke-width="2" stroke-dasharray="4 3" />
+              <text
+                x="0"
+                y="4"
+                text-anchor="middle"
+                font-family="'Plus Jakarta Sans', sans-serif"
+                font-size="11"
+                font-weight="800"
+                letter-spacing="1.5"
+                fill="#F26419"
+              >
+                VERIFIED
+              </text>
+            </g>
+
+            <line
+              x1="664"
+              y1="498"
+              x2="864"
+              y2="498"
+              stroke="#111111"
+              stroke-width="1.5"
+            />
+            <text
+              id="svg-cert-id"
+              x="764"
+              y="484"
+              text-anchor="middle"
+              font-family="'Plus Jakarta Sans', sans-serif"
+              font-size="15"
+              font-weight="700"
+              fill="#111111"
+            >
+              CRED-2025-ECE
+            </text>
+            <text
+              x="764"
+              y="524"
+              text-anchor="middle"
+              font-family="'Plus Jakarta Sans', sans-serif"
+              font-size="12"
+              letter-spacing="1.5"
+              fill="#111111"
+              fill-opacity="0.65"
+            >
+              CREDENTIAL ID
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="cert-modal-footer">
+        <span id="modal-cert-subtitle" class="cert-modal-subtitle">
+          Issued to Preekshit
+        </span>
+        <span id="modal-cert-year" class="cert-modal-year-pill">2025</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
